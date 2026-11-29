@@ -75,18 +75,26 @@ export class BattleRoom {
     p.tags = 0; p.nextPulse = this.time; p.pulse = null;
     p.tank = { ...p.drive.pose(), turret: 0, gunPitch: 0, reload: 0, heat: 0, tankId: this.tankId }; return true;
   }
+  pendingFireTaps = new WeakSet();
   command(token, input) {
     const [, p] = this.seat(token); if (!p.connected) throw new Error('Disconnected session');
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Invalid input');
-    if (Object.keys(input).some(k => !['throttle', 'steer', 'aim', 'elevate', 'bearing', 'fire', 'secondary', 'spot'].includes(k))) throw new Error('Invalid input field');
-    for (const [key, value] of Object.entries(input)) {
+    const { fireTap, cancelFireTap, ...controls } = input;
+    if (Object.keys(controls).some(k => !['throttle', 'steer', 'aim', 'elevate', 'bearing', 'fire', 'secondary', 'spot'].includes(k))) throw new Error('Invalid input field');
+    const hasTapField = Object.hasOwn(input, 'fireTap') || Object.hasOwn(input, 'cancelFireTap');
+    if (hasTapField && (this.fireTapProtocol !== 1 || (Object.hasOwn(input, 'fireTap') && (fireTap !== true || controls.fire !== true)) ||
+      (Object.hasOwn(input, 'cancelFireTap') && (cancelFireTap !== true || controls.fire === true)))) throw new Error('Invalid cannon intent');
+    for (const [key, value] of Object.entries(controls)) {
       if (['fire', 'secondary', 'spot'].includes(key)) { if (typeof value !== 'boolean') throw new Error('Invalid input'); }
       else if (!Number.isFinite(value) || Math.abs(value) > 1) throw new Error('Invalid input');
     }
-    if (input.spot) throw new Error('Spotting unavailable in player battle');
-    p.input = p.health > 0 && !this.winner && this.battleStarted() ? { ...input } : {}; p.lastInput = this.time;
+    if (controls.spot) throw new Error('Spotting unavailable in player battle');
+    const live = p.health > 0 && !this.winner && this.battleStarted();
+    if (!live || cancelFireTap) this.pendingFireTaps.delete(p);
+    else if (fireTap) this.pendingFireTaps.add(p);
+    p.input = live ? controls : {}; p.lastInput = this.time;
   }
-  disconnect(token) { const [, p] = this.seat(token); p.connected = false; p.input = {}; p.until = this.time + BATTLE_RULES.reservationSeconds; }
+  disconnect(token) { const [, p] = this.seat(token); this.pendingFireTaps.delete(p); p.connected = false; p.input = {}; p.until = this.time + BATTLE_RULES.reservationSeconds; }
   reconnect(token) {
     const [, p] = this.seat(token);
     if (p.connected) throw failure('Session unavailable: tank already connected', 'SESSION_ACTIVE');
@@ -101,6 +109,7 @@ export class BattleRoom {
   leave(token) { const [id, p] = this.seat(token); this.removeSeat(id, p); }
   kill(p) {
     if (!p.drive) return;
+    this.pendingFireTaps.delete(p);
     p.health = 0; p.input = {}; p.respawnAt = this.time + BATTLE_RULES.respawnSeconds;
     p.drive.remove(); p.drive = null; p.tank.speed = 0;
   }
@@ -156,7 +165,7 @@ export class BattleRoom {
     const started = this.battleStarted();
     for (const [id, p] of Object.entries(this.seats)) {
       if (!p.connected && p.until <= this.time) { this.removeSeat(id, p); continue; }
-      if (!p.connected || this.time - p.lastInput > .5) p.input = {};
+      if (!p.connected || this.time - p.lastInput > .5) { p.input = {}; this.pendingFireTaps.delete(p); }
       if (!started) continue;
       if (!p.health && p.connected && p.respawnAt <= this.time && !this.winner) this.spawn(p);
       p.tank.reload = Math.max(0, (p.tank.reload ?? 0) - dt);
@@ -181,7 +190,11 @@ export class BattleRoom {
         p.tank.gunPitch = Math.max(-Math.PI/18,Math.min(Math.PI/6,(p.tank.gunPitch??0)+(p.input.elevate??0)*Math.PI/6*dt));
       }
     }
-    for (const p of Object.values(this.seats)) if (p.input.fire) this.fire(p);
+    for (const p of Object.values(this.seats)) {
+      // Consume once at the inherited firing phase. Reload, projectile cap and eligibility remain authoritative.
+      const shortTap = this.pendingFireTaps.delete(p);
+      if (p.input.fire || shortTap) this.fire(p);
+    }
     for (const p of Object.values(this.seats)) if (p.input.secondary) this.pulse(p);
     if (!this.winner) {
       const occupants = Object.values(this.seats).filter(p => p.drive).map(p => ({ ...p.drive.occupant(p.connected), id: p.id, team: p.team, alive: p.health > 0 }));
@@ -194,6 +207,7 @@ export class BattleRoom {
   restart(token) {
     const [id, actor] = this.seat(token);
     if (!actor.connected || id !== this.hostId || !this.winner) throw new Error('Only the current host can restart a finished battle');
+    this.pendingFireTaps = new WeakSet();
     for (const p of Object.values(this.seats)) { p.drive?.remove(); p.drive = null; p.health = 0; p.input = {}; p.respawnAt = this.time; }
     this.projectilePool.clear();
     this.bases = freshBases(this.map.bases); this.events = []; this.winner = null;
@@ -205,7 +219,7 @@ export class BattleRoom {
       health: p.health, maxHealth: tankProfile(this.tankId).health, respawnSeconds: p.health ? 0 : Math.max(0, p.respawnAt - this.time),
       tank: { ...p.tank, ...(p.tank.quaternion ? { quaternion: { ...p.tank.quaternion } } : {}) }, shot: p.shot && { ...p.shot } }));
     const local = players.find(p => p.id === own?.id), scores = Object.fromEntries(['blue', 'red'].map(team => [team, this.bases.filter(b => b.owner === team).length]));
-    return { ...this.projectilePool.snapshot(), secondaryProtocol: 1, mode: this.mode, time: this.time, players, playerId: own?.id ?? null, hostId: this.hostId, scores, winner: this.winner,
+    return { ...this.projectilePool.snapshot(), ...(this.fireTapProtocol === 1 ? { fireTapProtocol: 1 } : {}), secondaryProtocol: 1, mode: this.mode, time: this.time, players, playerId: own?.id ?? null, hostId: this.hostId, scores, winner: this.winner,
       rules: this.rules, tank: local?.tank ?? null, targets: [], shot: local?.shot ?? null, seats: {},
       capture: { bases: this.bases.map(b => ({ ...b })), events: this.events.map(e => ({ ...e })), owned: scores.blue }, won: !!this.winner };
   }

@@ -74,14 +74,22 @@ class OnlineFourBattle extends BattleRoom {
   }
 }
 // Ordinary multiplayer only. Use the existing per-hull travel target, not world time.
-const ROOM_SPEED = new Map([['normal', 1], ['3x', 3], ['5x', 5]]);
+const LEGACY_ROOM_SPEED = new Map([['normal', 1], ['3x', 3], ['5x', 5]]);
+const ARCADE_ROOM_SPEED = new Map([['5x', 5], ['8x', 8]]);
+export const ARCADE_ROOM_SPEED_PROTOCOL = 2;
 class SpeedReadyRoom extends OnlineFourBattle {
-  speedMode = 'normal';
   edgeGuards = [];
+  constructor({ roomSpeedProtocol, ...options }) {
+    super(options);
+    this.roomSpeedProtocol = roomSpeedProtocol;
+    this.speedPresets = roomSpeedProtocol === ARCADE_ROOM_SPEED_PROTOCOL ? ARCADE_ROOM_SPEED : LEGACY_ROOM_SPEED;
+    this.speedMode = roomSpeedProtocol === ARCADE_ROOM_SPEED_PROTOCOL ? '5x' : 'normal';
+    this.updateEdgeGuards(this.speedMode !== 'normal');
+  }
   setRoomSpeed(token, mode) {
     const [id, player] = this.seat(token);
     if (!this.waiting || !player.connected || id !== this.hostId) throw new Error('Only the current host can change speed in the ready room');
-    if (!ROOM_SPEED.has(mode)) throw new Error('Choose Normal, 3x or 5x');
+    if (!this.speedPresets.has(mode)) throw new Error(this.roomSpeedProtocol === ARCADE_ROOM_SPEED_PROTOCOL ? 'Choose 5x or 8x' : 'Choose Normal, 3x or 5x');
     if (mode === this.speedMode) return;
     this.updateEdgeGuards(mode !== 'normal');
     this.speedMode = mode;
@@ -112,13 +120,16 @@ class SpeedReadyRoom extends OnlineFourBattle {
       }
     }
   }
-  applySpeed(p) { p.drive.driveSpeed = p.drive.profile.forwardMps * ROOM_SPEED.get(this.speedMode); }
+  applySpeed(p) { p.drive.driveSpeed = p.drive.profile.forwardMps * this.speedPresets.get(this.speedMode); }
   spawn(p) {
     const ok = super.spawn(p);
     if (ok && this.speedMode !== 'normal') this.applySpeed(p);
     return ok;
   }
-  snapshot(token) { return { ...super.snapshot(token), roomSpeedMode: this.speedMode }; }
+  snapshot(token) {
+    return { ...super.snapshot(token), roomSpeedMode: this.speedMode,
+      ...(this.roomSpeedProtocol === ARCADE_ROOM_SPEED_PROTOCOL ? { roomSpeedProtocol: ARCADE_ROOM_SPEED_PROTOCOL } : {}) };
+  }
 }
 // One human, no bots, no model-specific stats. The server chooses a fixed travel target.
 export const BRISK_PRACTICE_ID = 'brisk-v1';
@@ -146,8 +157,10 @@ export function createOnlineBattle({ tankId = 'prototype', format, practice = fa
   const configuration = mapId === 'redstone-quarry'
     ? { rules: { ...ONLINE_RULES, maxPlayers: 2, teamSize: 1 }, map: quarryMap, spawns: quarrySpawns }
     : { rules: ONLINE_RULES, map: westFarmXL, spawns: SOLO_SPAWNS };
+  const roomSpeedProtocol = roomSpeedControl === ARCADE_ROOM_SPEED_PROTOCOL ? ARCADE_ROOM_SPEED_PROTOCOL : 1;
+  const usesSpeedPresets = !practice && roomSpeedControl || practice && roomSpeedProtocol === ARCADE_ROOM_SPEED_PROTOCOL;
   const room = format === '4v4'
-    ? new (practicePreset === BRISK_PRACTICE_ID ? BriskPractice : !practice && roomSpeedControl ? SpeedReadyRoom : OnlineFourBattle)({ tankId, configuration })
+    ? new (practicePreset === BRISK_PRACTICE_ID ? BriskPractice : usesSpeedPresets ? SpeedReadyRoom : OnlineFourBattle)({ tankId, configuration, roomSpeedProtocol })
     : new BattleRoom({ tankId });
   if (practice) {
     room.practice = true;
@@ -155,5 +168,6 @@ export function createOnlineBattle({ tankId = 'prototype', format, practice = fa
     room.rules = Object.freeze({ ...room.rules, maxPlayers: 1 });
   }
   room.format = format;
+  room.fireTapProtocol = Number(!practice && format === '4v4' && mapId === 'west-farm' && roomSpeedProtocol === ARCADE_ROOM_SPEED_PROTOCOL);
   return room;
 }

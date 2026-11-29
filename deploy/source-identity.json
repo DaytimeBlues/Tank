@@ -1,8 +1,31 @@
 {
   "source": "8ce809e4156488af75519580abd7573a1b8b1172",
   "runtimeInventorySha256": "a3653da359cc0f8f46f21eb75deb81acd8fe4db10c2e387828a0337770416683",
-  "scope": "Prebuilt TB-WESTFARM-XL-BRIDGE-FX private candidate. Editable deploy-branch scripts are not the build input. Existing room authority/access configuration retained except exact XL world and compact-map admission module.",
+  "scope": "Verified prebuilt browser candidate derived from separately tested count/rail and muzzle packs. Editable deploy-branch Godot scripts are not the build inputs. Hosted access, launcher, dependencies and map are retained; compatible game authority is integrity-pinned.",
   "prebuiltClient": {
+    "name": "TB-DRONE-OPTICS-RAIL-BASES-MUZZLE",
+    "baselineHostedCommit": "06ead9687b7fa563ac7749da48cd85bc212b3be0",
+    "sourceTreeNote": "The source field pins the curated hosted branch lineage, not the private detached export source. Candidate script hashes and prebuilt PCK are separately fixed.",
+    "candidateScriptSha256": {
+      "scripts/main.gd": "72a3742d9d524c011c72532cdf5662ae7e67de90e811914c2e6e43749033f9c9",
+      "scripts/rangefinder_strip.gd": "72e352a51008e115c74209a16e59b00c612e65196f9ca63855876f79d398ac9f",
+      "scripts/shot_effects.gd": "a4c34ed3fce51a1e9fc00805257df120fa08ca64d74a83b7a71e57e68ac41e43",
+      "scripts/local_surface_fx.gd": "511cd3e1fab3b9073b499fd419b3df64009a36bd47043f0164e1bf0e57279c8e",
+      "assets/effects/accepted_shot.gdshader": "87835752e34b731aa2d66270176f1d7b495601090aab3f56c42781a8e2708768"
+    },
+    "pckSha256": "6402daa94b6e3ada14dbc268b702a2a7d156535ddbd8b9faf2318783c49ff46e",
+    "webWasmSha256": "17925d15afc88cdede21f09699dae9cf47a075e1b914877e0439b51278e9675d",
+    "expectedAuthority": "29392beec62e1f2069c040b87baf3ac5d166a44130230bb50c7700bfee1a909a",
+    "exactMapRevision": "caec6e21f7aea9140bce4feda78a0e6ef833ed9997d69f8b8763d02de43e74b7",
+    "reviewScope": "Private candidate; refer to local exact combined receipts before promotion. Hosted HTTPS/WSS verification and school hardware remain separate.",
+    "hostedRuntimeDelta": [
+      "backend/server.mjs",
+      "backend/src/online-battle.mjs",
+      "backend/src/battle-room.mjs"
+    ],
+    "countRailPckSha256": "61a75d47e33037c25fc4c37710ca1e89ac0bb71315a2b963cc438179b2cef5f1"
+  },
+  "previousLivePrebuilt": {
     "candidateScriptSha256": {
       "scripts/main.gd": "c7a82618ba8f9e827bd92af8ad8201cfbdd5183b571f132ff08241eb7f5f01a5",
       "scripts/rangefinder_sight.gd": "865c0e6dc47c1d8dd5d3829924b60f4f31fac4e665dcd3a71d1c6148cff02de4",
@@ -39,5 +62,36 @@
       "mapRevision": "caec6e21f7aea9140bce4feda78a0e6ef833ed9997d69f8b8763d02de43e74b7",
       "requiresRender": true
     }
+  },
+  "integratedDroneCandidate": {
+    "pack": "6402daa94b6e3ada14dbc268b702a2a7d156535ddbd8b9faf2318783c49ff46e",
+    "bytes": 14158548,
+    "members": 276,
+    "countPack": "61a75d47e33037c25fc4c37710ca1e89ac0bb71315a2b963cc438179b2cef5f1",
+    "muzzlePack": "eec4e8a87d9150e2d757c18bec82a4b0102de559a53eda7360308e33b213951a",
+    "muzzleOnlyMembers": {
+      "assets/effects/accepted_shot.gdshader": "87835752e34b731aa2d66270176f1d7b495601090aab3f56c42781a8e2708768",
+      "scripts/local_surface_fx.gdc": "74bbc0e9e88206caec4c8d7e62eab07e35a478204c699437382eb37ac9c920c2",
+      "scripts/shot_effects.gdc": "f4a396e828e9e7e6133a644ce3b9227d5472a5d8950afa2c8c34c250309e215c"
+    },
+    "retainedCountMembers": {
+      "scripts/main.gdc": "f5af28546cec7be0d80af7f8f150949890581048aa0abe3a34a1a57ed36580c0",
+      "scripts/rangefinder_strip.gdc": "eb514f377931b91341040e8865f5099da38180577cb06b04ca18597279db7d20"
+    },
+    "sourceDelta": {
+      "scripts/shot_effects.gd": {
+        "before": "405ae6286a808bd3b7c2232027588880a95b029d8f4293ed49fb343794e75097",
+        "after": "a4c34ed3fce51a1e9fc00805257df120fa08ca64d74a83b7a71e57e68ac41e43"
+      },
+      "scripts/local_surface_fx.gd": {
+        "before": "8e3ae213835cc52c9c81792f794666e4cea3c30864e41e5bd4dc61292a14c984",
+        "after": "511cd3e1fab3b9073b499fd419b3df64009a36bd47043f0164e1bf0e57279c8e"
+      },
+      "assets/effects/accepted_shot.gdshader": {
+        "before": "23e5bcc2fb44f99eb37d58fa0f8155708a45867b31e084fc0752156f3371266f",
+        "after": "87835752e34b731aa2d66270176f1d7b495601090aab3f56c42781a8e2708768"
+      }
+    },
+    "state": "Detached. Exact combined browser gate pending; not deployed."
   }
 }

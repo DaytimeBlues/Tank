@@ -19,7 +19,7 @@
     {
       "name": "index.html",
       "bytes": 5471,
-      "sha256": "1d2be21b4eceb1f3d5d9f856c50bbcc277560cfc3e3e99ce33b9c69928102478"
+      "sha256": "06ee47ef14d94004bce5ea80d4a4f738adbfdc35679a906f484212c724f47fcd"
     },
     {
       "name": "index.icon.png",
@@ -33,8 +33,8 @@
     },
     {
       "name": "index.pck",
-      "bytes": 13930020,
-      "sha256": "adab51ee85dee97aba235817961cddab091d9512230f06e0c25b4b3a83e327e7"
+      "bytes": 14158548,
+      "sha256": "6402daa94b6e3ada14dbc268b702a2a7d156535ddbd8b9faf2318783c49ff46e"
     },
     {
       "name": "index.png",
@@ -178,14 +178,14 @@
     "backend/quarry/tile11.raw": "7850c2e7b8d88ebc33d15c49d845c4277026638915ee623c5770cdc21d9ac691",
     "backend/run-godot-hosted.mjs": "7e7c9e7e57bbe50f9d5e19ab13d5a8194859ccfc112da8d16b9ae9721bd04899",
     "backend/run-godot-local.mjs": "6b18fd56dde43ac9d87d828255ce84c87fa5a5063918572b137e0b541f8773af",
-    "backend/server.mjs": "cbb1d2577e58097f18dc50d66c0f0c47e1534f053a351689ca3d24ac2496c383",
-    "backend/src/battle-room.mjs": "955bf4aa3eda58f370298ef1c4cf02f149e0eea7f90b200554b685a705f051e5",
+    "backend/server.mjs": "17ad90852ec68d78c18701cfce9729c2c95edc69cdd878fab6cc0a88d3bd0a23",
+    "backend/src/battle-room.mjs": "e26315ef3a22cb4444f278c0680d0d6d0779faf8125417b33f8c801a7c2d708a",
     "backend/src/battlefield-drive.mjs": "506983dd8c755af9742a93c074c9c164c9b08b748e2bfcff9a39556774756127",
     "backend/src/battlefield-map.mjs": "d00d8c52f6d6c9a324cead346c2a485a06b9c5d6e32d220414430c4c90a5a85a",
     "backend/src/capture.mjs": "9bef0f37f314ddf960c2816e0a0c691edaaa299c119eefd596c30b20baae7d3e",
     "backend/src/grade-drive.mjs": "28c7a8830bb975fab890971af2f77328ec343f301648b25a94fc8f3bca6790dc",
     "backend/src/hosted-tickets.mjs": "ad589a6c0bc2c703cb150f8189171985d752baba6e58c8d17fcbfd7359733ed2",
-    "backend/src/online-battle.mjs": "d52b4237e6581eedc5d4caa3514853ad882a7b73ef713ee98aa4b35ffb2b3882",
+    "backend/src/online-battle.mjs": "2a7d8c4438c42ad1c8a76a12ad8fa4280b670972336317dd4a3e6eca0133e1e2",
     "backend/src/private-access.mjs": "814da3bf170bc73cd5f576d62327a1cd9d65f6a2ae6ec3bb564264b8aeb4bde2",
     "backend/src/projectiles.mjs": "dd227b2f5037bb4bb44caa6dc1f905389c3c4c9462372824483d6c5cdffc4e5d",
     "backend/src/river-crossings.mjs": "eee06d3085038bdaa04f596b1f70d3f8143b41b8af289dd0ece1a538f326c955",
