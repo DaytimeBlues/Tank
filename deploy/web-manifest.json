@@ -19,7 +19,7 @@
     {
       "name": "index.html",
       "bytes": 5471,
-      "sha256": "8140fc24192be3427ac6c7707bf6b6afb9e48829800e75a54a79681b01ffe492"
+      "sha256": "0dd48f360647466a7ee7a5a1db96cc589d54706936fdb3deca632eecf9559516"
     },
     {
       "name": "index.icon.png",
@@ -33,8 +33,8 @@
     },
     {
       "name": "index.pck",
-      "bytes": 14290132,
-      "sha256": "615ab1c7cf3629af6e556e020802f2ca20883b449bb3f4b82bda88d32c97d695"
+      "bytes": 14366244,
+      "sha256": "7d06d9b11b2aedcfc247d2715fcaee287ce99778ddafce0ac6bb29a0f3558e67"
     },
     {
       "name": "index.png",
@@ -179,7 +179,7 @@
     "backend/run-godot-hosted.mjs": "7e7c9e7e57bbe50f9d5e19ab13d5a8194859ccfc112da8d16b9ae9721bd04899",
     "backend/run-godot-local.mjs": "6b18fd56dde43ac9d87d828255ce84c87fa5a5063918572b137e0b541f8773af",
     "backend/server.mjs": "17ad90852ec68d78c18701cfce9729c2c95edc69cdd878fab6cc0a88d3bd0a23",
-    "backend/src/battle-room.mjs": "e26315ef3a22cb4444f278c0680d0d6d0779faf8125417b33f8c801a7c2d708a",
+    "backend/src/battle-room.mjs": "804b5d892ce980f0ea314e5cab51f3740e5d70872fbe617b884918613928307d",
     "backend/src/battlefield-drive.mjs": "506983dd8c755af9742a93c074c9c164c9b08b748e2bfcff9a39556774756127",
     "backend/src/battlefield-map.mjs": "d00d8c52f6d6c9a324cead346c2a485a06b9c5d6e32d220414430c4c90a5a85a",
     "backend/src/capture.mjs": "9bef0f37f314ddf960c2816e0a0c691edaaa299c119eefd596c30b20baae7d3e",
@@ -199,7 +199,7 @@
     "backend/src/solo-map.mjs": "d5448b0987756423f27daa27c29cecaa1862f40d79bb5da7862badb75421efd1",
     "backend/src/solo-simulation.mjs": "ab13f5733b5e2308bb20e217e619d79811a480a56ba69388a2876a1dfd630ed8",
     "backend/src/surface-identity.mjs": "d1656754cdb88ff63bf5ec5e34e2d1ae80e8675b4dab451e157caee841a1cca0",
-    "backend/src/suspension.mjs": "b663fcc2e11bc5de978acdb91efdb9cca19c2a471a992efb7779d1218d756dd2",
+    "backend/src/suspension.mjs": "1a1d862ffbfd88d13b40803d43b75ad51e81d3db71c7b9e446cc3f9aae6af838",
     "backend/src/terrain-query.mjs": "cdbed2ff931cc95373b42d1c8ac15f7980074276f079af5bc919c4122abec607",
     "data/arena.json": "2d08b2dd63a6a38fbe44ddf978c532978e0cdd6af47014e4207c08e6a547d646",
     "data/low-foliage.json": "468b46692768cc029f593583ce14d31c418cbe69c98863d88c78aefcc6d83017",

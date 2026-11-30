@@ -82,7 +82,7 @@ export function differentialStep(grade, dt, throttle, steer, grip = 0.05, stepWo
       if (length > 0.001) tangent = { x: projected.x / length, y: projected.y / length, z: projected.z / length };
     }
     const speed = v.x * tangent.x + v.y * tangent.y + v.z * tangent.z;
-    const target = braking ? 0 : throttle * (steer ? (grade.driveSpeed ?? 3) * 2 / 3 : (grade.driveSpeed ?? 3)) - steer * local.x * 0.6;
+    const target = braking ? 0 : throttle * (steer ? (grade.driveSpeed ?? 3) * 2 / 3 : (grade.driveSpeed ?? 3)) - steer * local.x * (grade.steeringTarget ?? 0.6);
     // Motor hold complements wheel braking after yaw is unlocked. Wheel brake
     // impulse alone leaves a measurable slope creep even with a larger cap.
     const force = Math.max(-2000, Math.min(2000, (target - speed) * 1000 * (braking ? 8 : 2) / 6

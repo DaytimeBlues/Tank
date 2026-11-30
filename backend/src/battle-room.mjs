@@ -9,6 +9,8 @@ import { VISUALS } from '../public/tank-visual.mjs';
 
 const failure = (message, code) => Object.assign(new Error(message), { code });
 const BLOCKED_SPAWN_GRACE = 2;
+const MANUAL_HOLD_SECONDS = 3, MANUAL_HOLD_MAX_GAP = .25;
+const BATTLE_STEERING_TARGET = 3.0;
 // Game balance only: sixteen tags remove one pip; cannon health stays integral.
 const SECONDARY = Object.freeze({ interval: .20, range: 53, tagsPerPip: 16 });
 export const BATTLE_RULES = Object.freeze({ maxPlayers: 4, teamSize: 2, health: tankProfile().health, respawnSeconds: 5, reservationSeconds: 30 });
@@ -69,17 +71,19 @@ export class BattleRoom {
       if (!spawn) return false;
     }
     p.drive = new BattlefieldDrive(this.tankId, this.arena, undefined, p.visualId); p.drive.reset(spawn, yaw);
+    p.drive.steeringTarget = BATTLE_STEERING_TARGET;
     // Zero mass preserves chassis tuning while covering the actual visible turret.
     this.world.createCollider(RAPIER.ColliderDesc.cuboid(.85, .4, 1).setTranslation(0, .75, 0).setMass(0), p.drive.body);
     p.health = tankProfile(this.tankId).health; p.input = {}; p.lastInput = this.time; p.respawnAt = null; p.shot = null;
-    p.tags = 0; p.nextPulse = this.time; p.pulse = null;
+    p.tags = 0; p.nextPulse = Math.max(this.time,p.manualPulseUntil ?? 0); p.manualPulseUntil = null; p.pulse = null;
     p.tank = { ...p.drive.pose(), turret: 0, gunPitch: 0, reload: 0, heat: 0, tankId: this.tankId }; return true;
   }
   pendingFireTaps = new WeakSet();
   command(token, input) {
     const [, p] = this.seat(token); if (!p.connected) throw new Error('Disconnected session');
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Invalid input');
-    const { fireTap, cancelFireTap, ...controls } = input;
+    const { fireTap, cancelFireTap, respawnHeld, ...controls } = input;
+    if (Object.hasOwn(input, 'respawnHeld') && typeof respawnHeld !== 'boolean') throw new Error('Invalid respawn intent');
     if (Object.keys(controls).some(k => !['throttle', 'steer', 'aim', 'elevate', 'bearing', 'fire', 'secondary', 'spot'].includes(k))) throw new Error('Invalid input field');
     const hasTapField = Object.hasOwn(input, 'fireTap') || Object.hasOwn(input, 'cancelFireTap');
     if (hasTapField && (this.fireTapProtocol !== 1 || (Object.hasOwn(input, 'fireTap') && (fireTap !== true || controls.fire !== true)) ||
@@ -92,9 +96,24 @@ export class BattleRoom {
     const live = p.health > 0 && !this.winner && this.battleStarted();
     if (!live || cancelFireTap) this.pendingFireTaps.delete(p);
     else if (fireTap) this.pendingFireTaps.add(p);
+    if (!live || !respawnHeld) {
+      p.manualHoldAt = null; p.manualHoldLast = null;
+    } else {
+      if (p.manualHoldLast == null || this.time - p.manualHoldLast > MANUAL_HOLD_MAX_GAP) p.manualHoldAt = this.time;
+      p.manualHoldLast = this.time;
+      this.pendingFireTaps.delete(p);
+      p.input = {}; p.lastInput = this.time;
+      if (this.time - p.manualHoldAt >= MANUAL_HOLD_SECONDS) {
+        p.manualPulseUntil = p.nextPulse;
+        this.kill(p);
+        // Briefly publish the dead hull so cameras and interpolation start a new life.
+        p.respawnAt = this.time + .25;
+      }
+      return;
+    }
     p.input = live ? controls : {}; p.lastInput = this.time;
   }
-  disconnect(token) { const [, p] = this.seat(token); this.pendingFireTaps.delete(p); p.connected = false; p.input = {}; p.until = this.time + BATTLE_RULES.reservationSeconds; }
+  disconnect(token) { const [, p] = this.seat(token); this.pendingFireTaps.delete(p); p.manualHoldAt = null; p.manualHoldLast = null; p.connected = false; p.input = {}; p.until = this.time + BATTLE_RULES.reservationSeconds; }
   reconnect(token) {
     const [, p] = this.seat(token);
     if (p.connected) throw failure('Session unavailable: tank already connected', 'SESSION_ACTIVE');
@@ -110,6 +129,7 @@ export class BattleRoom {
   kill(p) {
     if (!p.drive) return;
     this.pendingFireTaps.delete(p);
+    p.manualHoldAt = null; p.manualHoldLast = null;
     p.health = 0; p.input = {}; p.respawnAt = this.time + BATTLE_RULES.respawnSeconds;
     p.drive.remove(); p.drive = null; p.tank.speed = 0;
   }
@@ -219,7 +239,7 @@ export class BattleRoom {
       health: p.health, maxHealth: tankProfile(this.tankId).health, respawnSeconds: p.health ? 0 : Math.max(0, p.respawnAt - this.time),
       tank: { ...p.tank, ...(p.tank.quaternion ? { quaternion: { ...p.tank.quaternion } } : {}) }, shot: p.shot && { ...p.shot } }));
     const local = players.find(p => p.id === own?.id), scores = Object.fromEntries(['blue', 'red'].map(team => [team, this.bases.filter(b => b.owner === team).length]));
-    return { ...this.projectilePool.snapshot(), ...(this.fireTapProtocol === 1 ? { fireTapProtocol: 1 } : {}), secondaryProtocol: 1, mode: this.mode, time: this.time, players, playerId: own?.id ?? null, hostId: this.hostId, scores, winner: this.winner,
+    return { ...this.projectilePool.snapshot(), manualRespawnProtocol: 1, ...(this.fireTapProtocol === 1 ? { fireTapProtocol: 1 } : {}), secondaryProtocol: 1, mode: this.mode, time: this.time, players, playerId: own?.id ?? null, hostId: this.hostId, scores, winner: this.winner,
       rules: this.rules, tank: local?.tank ?? null, targets: [], shot: local?.shot ?? null, seats: {},
       capture: { bases: this.bases.map(b => ({ ...b })), events: this.events.map(e => ({ ...e })), owned: scores.blue }, won: !!this.winner };
   }
