@@ -26,4 +26,23 @@ export async function verifyBundle(root=new URL('../',import.meta.url)){
  for(const [name,expected] of Object.entries(manifest.runtimeSources)){if(sha(await readFile(new URL(name,root)))!==expected)throw Error('Runtime source mismatch: '+name);}
  return {source:manifest.source,exports:manifest.files.length,runtimeSources:Object.keys(manifest.runtimeSources).length};
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(await verifyBundle()));
+// Reassemble the sealed TCAM-014B export before standard verification.
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const root=new URL('../',import.meta.url);
+ const manifest=JSON.parse(await readFile(new URL('deploy/web-manifest.json',root),'utf8'));
+ const target=manifest.files?.find(f=>f.name==='index.pck');
+ const sealed='47bc4e03921c5f9d39ee4cc19bfc791e13ffd41867f4e2bc27be1b3c663c64c6';
+ if(target?.sha256===sealed){
+  const {writeFile,rename}=await import('node:fs/promises');
+  const file=new URL('web/index.pck',root);
+  const existing=await readFile(file);
+  if(sha(existing)!==sealed){
+   const pack=Buffer.concat(await Promise.all([0,1].map(i=>readFile(new URL('deploy/tcam014b-'+i+'.bin',root)))));
+   if(pack.length!==target.bytes||sha(pack)!==sealed)throw Error('TCAM-014B transport digest mismatch');
+   const temp=new URL('web/index.pck.render-tmp',root);
+   await writeFile(temp,pack);
+   await rename(temp,file);
+  }
+ }
+ console.log(JSON.stringify(await verifyBundle(root)));
+}

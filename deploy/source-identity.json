@@ -1,8 +1,46 @@
 {
   "source": "8ce809e4156488af75519580abd7573a1b8b1172",
   "runtimeInventorySha256": "a3653da359cc0f8f46f21eb75deb81acd8fe4db10c2e387828a0337770416683",
-  "scope": "Faster A/D hull steering, hold G for manual respawn, persistent independent mouse reticle. Existing Web engine, map, hosted access and visual effects retained.",
+  "scope": "Curated Godot client: D779 static reservoir rendering improvement, EC3118 ownership marks, TCAM014B direct West Farm manual camera response. Exact existing hosted authority, assets other than HTML/PCK, access and map preserved. Hosted qualification pending.",
   "prebuiltClient": {
+    "name": "TB-TCAM014B-STAGED",
+    "baselineHostedCommit": "9c12d63040c754da5195a68ca40f6071c3962876",
+    "sourceTreeNote": "Curated verified export lineage; this historical hosted editable source tree is not used to reproduce the PCK. Exact permitted runtime members were carried from the staged Godot export lineage; retained pack entries match deployed payload bytes. New loader HTML differs from the hosted version only in index.pck byte count. Preserve separate test receipts.",
+    "pckSha256": "47bc4e03921c5f9d39ee4cc19bfc791e13ffd41867f4e2bc27be1b3c663c64c6",
+    "expectedAuthority": "d9541ba80c1e82d03d99aa2b5d1c5d00992e31139f49aaa0b5c79edaf97692a1",
+    "webWasmSha256": "17925d15afc88cdede21f09699dae9cf47a075e1b914877e0439b51278e9675d",
+    "exactMapRevision": "caec6e21f7aea9140bce4feda78a0e6ef833ed9997d69f8b8763d02de43e74b7",
+    "candidateScriptSha256": {
+      "scripts/field_kit.gd": "2cb2abbda78625e4f2ca0352020101e6ed3409ac3044f48b30580eaf53f08108",
+      "scripts/main.gd": "06dbdae2673567345c53c0a23189ac7880b6fc97ed3b79ae68364990f9e6d904",
+      "scripts/rangefinder_strip.gd": "8cc7f3240b9d3031c50295a1695844373ebbfd16696fc4824e4a5dae0bd24a98",
+      "scripts/windmill_district.gd": "ea47f3b833d03a17a9c466745104616b0479279ff7af72b845112d04189da908"
+    },
+    "changedPackedPayloadSha256": {
+      "scripts/field_kit.gdc": "24ef7e5bade9c9b1866509918022c597c3f07b5b575ae3e6e4a096efa9b6bf96",
+      "scripts/main.gdc": "8fe4d4964f167ffd741790ca32f6a78d317cf0fd7a8b75a65c9e8acc3ae73b87",
+      "scripts/rangefinder_strip.gdc": "a92c6f471b27f830757985eb60e04b896225da3e45c1e9f01433786f4c1a3f7d",
+      "scripts/windmill_district.gdc": "dd03839b084990891686ea0109a6631ec7c62b82aa4a4b016814a59932391d6e"
+    },
+    "changedPackMembers": [
+      "scripts/field_kit.gdc",
+      "scripts/main.gdc",
+      "scripts/rangefinder_strip.gdc",
+      "scripts/windmill_district.gdc"
+    ],
+    "unchangedPackMembers": 272,
+    "hostedRuntimeDelta": [],
+    "parentPckSha256": "ec311894e9c2af87018c5436425ec35d0d1b27cc771c4b913a7c4981f4c49efe",
+    "packLineage": [
+      "7d06d9b11b2aedcfc247d2715fcaee287ce99778ddafce0ac6bb29a0f3558e67",
+      "d779cd9a806db2b022f4596a91d312eb61ca854a28f3f95c03cd3f2c54786ea7",
+      "ec311894e9c2af87018c5436425ec35d0d1b27cc771c4b913a7c4981f4c49efe",
+      "47bc4e03921c5f9d39ee4cc19bfc791e13ffd41867f4e2bc27be1b3c663c64c6"
+    ],
+    "exportEngine": "Godot 4.8.beta2.official.cafc17a19 Compatibility no threads",
+    "parityHeld": "TCAM013 moving render interpolation not included"
+  },
+  "previousLivePrebuilt": {
     "name": "TB-RESPONSIVE-CONTROLS",
     "baselineHostedCommit": "1e4ded6986cf13155976acbd80968885b6f78558",
     "sourceTreeNote": "Curated hosted tree; export uses the prior staged Godot source plus three source changes. The corresponding export sources and their SHA-256 fingerprints are retained in the local project checkpoint.",
@@ -25,36 +63,6 @@
       "backend/src/battle-room.mjs",
       "backend/src/suspension.mjs"
     ]
-  },
-  "previousLivePrebuilt": {
-    "name": "TB-CHASE-HOLOGRAPHIC-KINETIC",
-    "baselineHostedCommit": "bee7ff881d33b994372c84da8fb548f0ed447d77",
-    "sourceTreeNote": "Curated release; editable hosted source is not the export source. Candidate hashes are separately pinned.",
-    "pckSha256": "615ab1c7cf3629af6e556e020802f2ca20883b449bb3f4b82bda88d32c97d695",
-    "expectedAuthority": "29392beec62e1f2069c040b87baf3ac5d166a44130230bb50c7700bfee1a909a",
-    "webWasmSha256": "17925d15afc88cdede21f09699dae9cf47a075e1b914877e0439b51278e9675d",
-    "exactMapRevision": "caec6e21f7aea9140bce4feda78a0e6ef833ed9997d69f8b8763d02de43e74b7",
-    "candidateScriptSha256": {
-      "assets/effects/accepted_shot.gdshader": "b3c658f7063c4f9169089e3d37d4c9f97d3cf05e6c4ab68d6614a65474d3746f",
-      "scripts/local_surface_fx.gd": "a180987746c34cb93cfba549623e5acc240f0eba2cb911450889b9a5d9af7832",
-      "scripts/main.gd": "8ae0444dc31889419293d6e5fcf5bcf468da2c92932062f8d0ed698c14cafbc7",
-      "scripts/objective_geometry.gd": "7e42736f5812a7d8537a78933f4dfac001819a6eacc647f97330a7bfbcefca96",
-      "scripts/rangefinder_sight.gd": "81a7892df5e303398c38a61e6bed40ba09a298233c8272ba6cef8ea8597ba119",
-      "scripts/rangefinder_strip.gd": "2ebfc173f3c60792c3d314856892f3e605b35c7067424d37a9021ed202a25dd5",
-      "scripts/shot_effects.gd": "6c9c53c4ed8972f4eb5d05fc0136071a8bdcdc474ee9a45bed781122e1bd8ba0",
-      "scripts/tank_view.gd": "21a82565aec56c4c696456618c5796acdcb38270889d50173bc8dfc492aecf58"
-    },
-    "changedPackMembers": [
-      "assets/effects/accepted_shot.gdshader",
-      "scripts/local_surface_fx.gdc",
-      "scripts/main.gdc",
-      "scripts/objective_geometry.gdc",
-      "scripts/rangefinder_sight.gdc",
-      "scripts/rangefinder_strip.gdc",
-      "scripts/shot_effects.gdc",
-      "scripts/tank_view.gdc"
-    ],
-    "unchangedPackMembers": 268
   },
   "integratedDroneCandidate": {
     "pack": "6402daa94b6e3ada14dbc268b702a2a7d156535ddbd8b9faf2318783c49ff46e",
@@ -86,5 +94,35 @@
       }
     },
     "state": "Detached. Exact combined browser gate pending; not deployed."
+  },
+  "earlierLivePrebuilt": {
+    "name": "TB-CHASE-HOLOGRAPHIC-KINETIC",
+    "baselineHostedCommit": "bee7ff881d33b994372c84da8fb548f0ed447d77",
+    "sourceTreeNote": "Curated release; editable hosted source is not the export source. Candidate hashes are separately pinned.",
+    "pckSha256": "615ab1c7cf3629af6e556e020802f2ca20883b449bb3f4b82bda88d32c97d695",
+    "expectedAuthority": "29392beec62e1f2069c040b87baf3ac5d166a44130230bb50c7700bfee1a909a",
+    "webWasmSha256": "17925d15afc88cdede21f09699dae9cf47a075e1b914877e0439b51278e9675d",
+    "exactMapRevision": "caec6e21f7aea9140bce4feda78a0e6ef833ed9997d69f8b8763d02de43e74b7",
+    "candidateScriptSha256": {
+      "assets/effects/accepted_shot.gdshader": "b3c658f7063c4f9169089e3d37d4c9f97d3cf05e6c4ab68d6614a65474d3746f",
+      "scripts/local_surface_fx.gd": "a180987746c34cb93cfba549623e5acc240f0eba2cb911450889b9a5d9af7832",
+      "scripts/main.gd": "8ae0444dc31889419293d6e5fcf5bcf468da2c92932062f8d0ed698c14cafbc7",
+      "scripts/objective_geometry.gd": "7e42736f5812a7d8537a78933f4dfac001819a6eacc647f97330a7bfbcefca96",
+      "scripts/rangefinder_sight.gd": "81a7892df5e303398c38a61e6bed40ba09a298233c8272ba6cef8ea8597ba119",
+      "scripts/rangefinder_strip.gd": "2ebfc173f3c60792c3d314856892f3e605b35c7067424d37a9021ed202a25dd5",
+      "scripts/shot_effects.gd": "6c9c53c4ed8972f4eb5d05fc0136071a8bdcdc474ee9a45bed781122e1bd8ba0",
+      "scripts/tank_view.gd": "21a82565aec56c4c696456618c5796acdcb38270889d50173bc8dfc492aecf58"
+    },
+    "changedPackMembers": [
+      "assets/effects/accepted_shot.gdshader",
+      "scripts/local_surface_fx.gdc",
+      "scripts/main.gdc",
+      "scripts/objective_geometry.gdc",
+      "scripts/rangefinder_sight.gdc",
+      "scripts/rangefinder_strip.gdc",
+      "scripts/shot_effects.gdc",
+      "scripts/tank_view.gdc"
+    ],
+    "unchangedPackMembers": 268
   }
 }
